@@ -1,0 +1,2087 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্মার্ট ভেন্ডিং সিস্টেম | পথশিশুদের জন্য - Onathseba</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.6s both;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text);
+            margin-bottom: 4rem;
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: white;
+        }
+
+        .problem-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        .problem-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .problem-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .problem-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .problem-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: var(--light);
+        }
+
+        .solution-header {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .solution-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: translate(30%, -30%) scale(3);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transform: translateY(-10px);
+            border-left-color: var(--secondary);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .feature-details {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .feature-details p {
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-details strong {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* How It Works */
+        .how-works {
+            background: white;
+            position: relative;
+        }
+
+        .how-works::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--warning));
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .process-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .process-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+
+        .process-number {
+            position: absolute;
+            top: -25px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .process-icon {
+            font-size: 5rem;
+            margin: 2rem 0 1.5rem;
+            text-align: center;
+            display: block;
+        }
+
+        .process-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .process-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .process-card ul {
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .process-card li {
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+        }
+
+        /* Emergency Section */
+        .emergency {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .emergency-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: emergencyPulse 2s infinite;
+        }
+
+        @keyframes emergencyPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255,255,255,0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 20px 10px rgba(255,255,255,0);
+            }
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .emergency-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .emergency-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .emergency-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        .emergency-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        /* Technology Section */
+        .technology {
+            background: white;
+        }
+
+        .tech-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--light);
+            border-radius: 16px;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .tech-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
+            border-color: var(--primary-dark);
+        }
+
+        .tech-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .tech-item:hover .tech-icon {
+            transform: rotateY(360deg);
+        }
+
+        .tech-item h4 {
+            font-size: 1.5rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .tech-item p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .tech-details {
+            margin-top: 5rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 4rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .tech-details h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-spec-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tech-spec-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tech-spec-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tech-spec-item li {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tech-spec-item li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Website Features */
+        .website-features {
+            background: var(--light);
+        }
+
+        .dashboard-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .dashboard-preview h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .dashboard-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .dashboard-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .dashboard-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dashboard-item p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        .dashboard-item ul {
+            margin-top: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .dashboard-item li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .dashboard-item li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Impact Section */
+        .impact {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .impact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .impact-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .impact-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .impact-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .impact-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        .impact-stats {
+            margin-top: 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .impact-stat {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+        }
+
+        .impact-stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team {
+            background: white;
+        }
+
+        .team-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+
+        .team-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .team-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .team-role {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .team-skills {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .team-skills h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .team-skills ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .team-skills li {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .team-institution {
+            margin-top: 4rem;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 16px;
+        }
+
+        .team-institution h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-size: 1.6rem;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            word-break: break-word;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .contact-cta {
+            margin-top: 5rem;
+            text-align: center;
+            padding: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .contact-cta h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--warning);
+        }
+
+        .footer-section p,
+        .footer-section li {
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin: 0.8rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--warning);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .process-grid,
+            .features-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🤝</span>
+                <span>Onathseba</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>স্মার্ট ভেন্ডিং সিস্টেম</h1>
+            <p>পথশিশুদের জন্য খাদ্য নিরাপত্তা এবং জরুরী সুরক্ষা - একসাথে</p>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">RFID প্রযুক্তি ও জরুরী SOS সিস্টেম সহ স্বয়ংক্রিয় খাদ্য বিতরণ</p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">3</div>
+                    <div class="hero-stat-label">দিনে সর্বোচ্চ খাবার</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">1</div>
+                    <div class="hero-stat-label">একবারে একটি খাবার</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">24/7</div>
+                    <div class="hero-stat-label">জরুরী সহায়তা</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#solution" class="btn btn-primary">বিস্তারিত জানুন</a>
+                <a href="#contact" class="btn btn-secondary">যোগাযোগ করুন</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">সমস্যা যা আমরা সমাধান করছি</h2>
+            <p class="section-subtitle scroll-reveal">বাংলাদেশে প্রায় ১.৫ মিলিয়ন পথশিশু রয়েছে যারা প্রতিদিন মারাত্মক চ্যালেঞ্জের সম্মুখীন হয়</p>
+            
+            <div class="problem-intro scroll-reveal">
+                <p>পথশিশুরা আমাদের সমাজের সবচেয়ে ঝুঁকিপূর্ণ অংশ। তাদের মৌলিক চাহিদাগুলো পূরণ হয় না এবং তারা ক্রমাগত বিপদের মধ্যে থাকে। আমাদের সিস্টেম এই সমস্যাগুলোর একটি সমন্বিত সমাধান প্রদান করে।</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card scroll-reveal">
+                    <span class="problem-icon">🍽️</span>
+                    <h3>খাদ্য নিরাপত্তাহীনতা</h3>
+                    <p>৭৬% পথশিশু অনিয়মিত খাবার এবং অপুষ্টিতে ভুগছে। প্রতিদিন তারা জানে না কখন এবং কোথায় পরবর্তী খাবার পাবে।</p>
+                </div>
+
+                <div class="problem-card scroll-reveal">
+                    <span class="problem-icon">🚨</span>
+                    <h3>নির্যাতনের ঝুঁকি</h3>
+                    <p>পথশিশুরা শারীরিক নির্যাতন ও শোষণের শিকার হওয়ার সম্ভাবনা ৩ গুণ বেশি এবং তাদের কাছে তাৎক্ষণিক সাহায্যের কোনো ব্যবস্থা নেই।</p>
+                </div>
+
+                <div class="problem-card scroll-reveal">
+                    <span class="problem-icon">📊</span>
+                    <h3>ট্র্যাকিং ব্যবস্থার অভাব</h3>
+                    <p>কল্যাণ সংস্থাগুলোর কাছে পথশিশুদের সনাক্ত করার এবং তাদের সহায়তা পর্যবেক্ষণ করার কোনো পদ্ধতিগত উপায় নেই।</p>
+                </div>
+
+                <div class="problem-card scroll-reveal">
+                    <span class="problem-icon">⚡</span>
+                    <h3>জরুরী সাড়া দেওয়ার অভাব</h3>
+                    <p>বিপজ্জনক পরিস্থিতিতে শিশুদের কাছে দ্রুত কর্তৃপক্ষের কাছে পৌঁছানোর এবং সাহায্য চাওয়ার কোনো উপায় নেই।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">আমাদের সমাধান</h2>
+            <p class="section-subtitle scroll-reveal">তিনটি একীভূত মডিউল সহ একটি সম্পূর্ণ সিস্টেম</p>
+
+            <div class="solution-header scroll-reveal">
+                <div class="solution-highlight">
+                    🎯 মূল উদ্ভাবন: একটি স্বয়ংক্রিয় সিস্টেমে খাদ্য নিরাপত্তা এবং শিশু সুরক্ষার সমন্বয়
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-header">
+                        <div class="feature-icon">🎫</div>
+                        <div>
+                            <h3>স্বয়ংক্রিয় খাদ্য বিতরণ</h3>
+                        </div>
+                    </div>
+                    <p class="feature-description">RFID প্রযুক্তি ভিত্তিক নিয়ন্ত্রিত খাদ্য বিতরণ ব্যবস্থা যা শোষণ প্রতিরোধ করে</p>
+                    <div class="feature-details">
+                        <p><strong>✓</strong> প্রতিটি নিবন্ধিত শিশুর জন্য RFID কার্ড</p>
+                        <p><strong>✓</strong> দিনে সর্বোচ্চ ৩ বার খাবার</p>
+                        <p><strong>✓</strong> একবারে শুধু ১টি খাবার বিতরণ</p>
+                        <p><strong>✓</strong> ন্যায্য বন্টন নিশ্চিত করা</p>
+                        <p><strong>✓</strong> প্রাপ্তবয়স্কদের দ্বারা শোষণ রোধ</p>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-header">
+                        <div class="feature-icon">🆘</div>
+                        <div>
+                            <h3>জরুরী SOS সিস্টেম</h3>
+                        </div>
+                    </div>
+                    <p class="feature-description">নির্যাতনের সময় তাৎক্ষণিক সাহায্যের জন্য ওয়ান-টাচ ইমার্জেন্সি বাটন</p>
+                    <div class="feature-details">
+                        <p><strong>✓</strong> স্থানীয় থানায় তাৎক্ষণিক সংকেত</p>
+                        <p><strong>✓</strong> ESP32-CAM দিয়ে লাইভ ভিডিও ফিড</p>
+                        <p><strong>✓</strong> পুলিশের সাথে দুই-মুখী অডিও যোগাযোগ</p>
+                        <p><strong>✓</strong> রিয়েল-টাইম লোকেশন শেয়ারিং</p>
+                        <p><strong>✓</strong> সম্পূর্ণ ঘটনা রেকর্ডিং</p>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-reveal">
+                    <div class="feature-header">
+                        <div class="feature-icon">💻</div>
+                        <div>
+                            <h3>ওয়েব ম্যানেজমেন্ট প্ল্যাটফর্ম</h3>
+                        </div>
+                    </div>
+                    <p class="feature-description">সম্পূর্ণ ট্র্যাকিং এবং ম্যানেজমেন্টের জন্য ওয়েব-ভিত্তিক ড্যাশবোর্ড</p>
+                    <div class="feature-details">
+                        <p><strong>✓</strong> রিয়েল-টাইম খাদ্য বিতরণ ট্র্যাকিং</p>
+                        <p><strong>✓</strong> কোন শিশু খাবার পায়নি তা সনাক্তকরণ</p>
+                        <p><strong>✓</strong> রেস্তোরাঁ অংশীদারিত্বের জন্য E-Tender</p>
+                        <p><strong>✓</strong> জনসাধারণের অবদানের জন্য ডোনেশন পোর্টাল</p>
+                        <p><strong>✓</strong> NGO এবং কল্যাণ সংস্থার জন্য Analytics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-works">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">কিভাবে কাজ করে?</h2>
+            <p class="section-subtitle scroll-reveal">সহজ তিন ধাপে খাবার পাওয়া</p>
+
+            <div class="process-grid">
+                <div class="process-card scroll-reveal">
+                    <div class="process-number">১</div>
+                    <span class="process-icon">🎫</span>
+                    <h3>RFID কার্ড স্ক্যান করুন</h3>
+                    <p>শিশু ভেন্ডিং মেশিনে এসে তার RFID কার্ডটি রিডারে স্ক্যান করে</p>
+                    <ul>
+                        <li>প্রতিটি শিশুর জন্য ইউনিক আইডেন্টিফিকেশন</li>
+                        <li>দ্রুত এবং সহজ স্ক্যানিং প্রক্রিয়া</li>
+                        <li>নিরাপদ যাচাইকরণ সিস্টেম</li>
+                    </ul>
+                </div>
+
+                <div class="process-card scroll-reveal">
+                    <div class="process-number">২</div>
+                    <span class="process-icon">✅</span>
+                    <h3>সিস্টেম যাচাই করে</h3>
+                    <p>সিস্টেম স্বয়ংক্রিয়ভাবে পরীক্ষা করে যে শিশুটি খাবার পাওয়ার যোগ্য কিনা</p>
+                    <ul>
+                        <li>আজ ৩ বারের বেশি খাবার নেয়নি তো?</li>
+                        <li>শেষ খাবার কতক্ষণ আগে নিয়েছিল?</li>
+                        <li>একসাথে ৩টি খাবার নিতে চাচ্ছে না তো?</li>
+                    </ul>
+                </div>
+
+                <div class="process-card scroll-reveal">
+                    <div class="process-number">৩</div>
+                    <span class="process-icon">🍱</span>
+                    <h3>খাবার পান</h3>
+                    <p>যদি যোগ্য হয়, সিস্টেম স্বয়ংক্রিয়ভাবে একটি খাবার বের করে দেয়</p>
+                    <ul>
+                        <li>শুধুমাত্র একটি খাবার ডিসপেন্স হয়</li>
+                        <li>সতেজ এবং পুষ্টিকর খাবার</li>
+                        <li>ডাটাবেসে তাৎক্ষণিক রেকর্ড হয়</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency">
+        <div class="emergency-content container">
+            <div class="alert-badge scroll-reveal">🚨 জরুরী সুরক্ষা ব্যবস্থা</div>
+            <h2 class="section-title scroll-reveal" style="color: white;">ইমার্জেন্সি SOS সিস্টেম</h2>
+            <p class="section-subtitle scroll-reveal" style="color: white; opacity: 0.95;">নির্যাতনের সময় একটি বাটন চাপুন - তাৎক্ষণিক সাহায্য পান</p>
+
+            <div class="emergency-grid">
+                <div class="emergency-card scroll-reveal">
+                    <span class="emergency-icon">🚔</span>
+                    <h3>পুলিশে সংকেত</h3>
+                    <p>বাটন চাপার সাথে সাথে স্থানীয় থানায় ইনস্ট্যান্ট নোটিফিকেশন পাঠানো হয় সম্পূর্ণ বিবরণ সহ</p>
+                </div>
+
+                <div class="emergency-card scroll-reveal">
+                    <span class="emergency-icon">📹</span>
+                    <h3>লাইভ ভিডিও ফিড</h3>
+                    <p>ESP32-CAM অটোমেটিক এক্টিভ হয়ে আশেপাশের পরিস্থিতির লাইভ ফুটেজ পুলিশকে দেখায়</p>
+                </div>
+
+                <div class="emergency-card scroll-reveal">
+                    <span class="emergency-icon">🎤</span>
+                    <h3>দুই-মুখী যোগাযোগ</h3>
+                    <p>মাইক্রোফোন এবং স্পিকার দিয়ে শিশু এবং পুলিশ অফিসার সরাসরি কথা বলতে পারে</p>
+                </div>
+
+                <div class="emergency-card scroll-reveal">
+                    <span class="emergency-icon">📍</span>
+                    <h3>লোকেশন শেয়ারিং</h3>
+                    <p>GPS কোঅর্ডিনেট স্বয়ংক্রিয়ভাবে পাঠানো হয় যাতে পুলিশ দ্রুত পৌঁছাতে পারে</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology" id="technology">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">প্রযুক্তি স্ট্যাক</h2>
+            <p class="section-subtitle scroll-reveal">অত্যাধুনিক IoT এবং ওয়েব প্রযুক্তি দিয়ে তৈরি</p>
+
+            <div class="tech-intro scroll-reveal">
+                <p>আমাদের সিস্টেম আধুনিক হার্ডওয়্যার এবং সফটওয়্যার প্রযুক্তির সমন্বয়ে তৈরি যা নির্ভরযোগ্য, স্কেলেবল এবং ব্যবহারে সহজ।</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">🔧</span>
+                    <h4>ESP32</h4>
+                    <p>মেইন কন্ট্রোলার বোর্ড</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">📡</span>
+                    <h4>RFID RC522</h4>
+                    <p>আইডি অথেন্টিকেশন</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">📹</span>
+                    <h4>ESP32-CAM</h4>
+                    <p>লাইভ ভিডিও সিস্টেম</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">🎤</span>
+                    <h4>MAX4466</h4>
+                    <p>মাইক্রোফোন মডিউল</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">⚙️</span>
+                    <h4>Node.js</h4>
+                    <p>ব্যাকএন্ড API</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">🗄️</span>
+                    <h4>MongoDB</h4>
+                    <p>ডাটাবেস সিস্টেম</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">⚛️</span>
+                    <h4>React.js</h4>
+                    <p>ওয়েব ড্যাশবোর্ড</p>
+                </div>
+
+                <div class="tech-item scroll-reveal">
+                    <span class="tech-icon">📶</span>
+                    <h4>Socket.io</h4>
+                    <p>রিয়েল-টাইম যোগাযোগ</p>
+                </div>
+            </div>
+
+            <div class="tech-details scroll-reveal">
+                <h3>📋 প্রযুক্তিগত বিবরণ</h3>
+                <div class="tech-specs">
+                    <div class="tech-spec-item">
+                        <h4>🔩 হার্ডওয়্যার</h4>
+                        <ul>
+                            <li>ESP32 Development Board</li>
+                            <li>RC522 RFID Reader (13.56 MHz)</li>
+                            <li>ESP32-CAM Module (2MP)</li>
+                            <li>Servo Motors (SG90/MG996R)</li>
+                            <li>16x2 LCD Display</li>
+                            <li>GSM Module (SIM800L)</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-spec-item">
+                        <h4>💻 সফটওয়্যার</h4>
+                        <ul>
+                            <li>Embedded: C++ (Arduino IDE)</li>
+                            <li>Backend: Node.js + Express</li>
+                            <li>Frontend: React.js + Tailwind</li>
+                            <li>Database: MongoDB</li>
+                            <li>Real-time: Socket.io</li>
+                            <li>API: RESTful Architecture</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-spec-item">
+                        <h4>🌐 ওয়েবসাইট ফিচার</h4>
+                        <ul>
+                            <li>রিয়েল-টাইম ট্র্যাকিং ড্যাশবোর্ড</li>
+                            <li>E-Tender সিস্টেম</li>
+                            <li>ডোনেশন পোর্টাল</li>
+                            <li>পুলিশ ইন্টিগ্রেশন প্যানেল</li>
+                            <li>অ্যানালিটিক্স এবং রিপোর্ট</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Website Features -->
+    <section class="website-features">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">ওয়েব ম্যানেজমেন্ট সিস্টেম</h2>
+            <p class="section-subtitle scroll-reveal">সম্পূর্ণ ট্র্যাকিং এবং পরিচালনার জন্য শক্তিশালী ওয়েব প্ল্যাটফর্ম</p>
+
+            <div class="dashboard-preview scroll-reveal">
+                <h3>📊 ওয়েবসাইটের মূল সুবিধা</h3>
+                <div class="dashboard-grid">
+                    <div class="dashboard-item">
+                        <h4>📈 রিয়েল-টাইম ট্র্যাকিং</h4>
+                        <p>কে কে খাবার নিলো তার সম্পূর্ণ তথ্য দেখুন:</p>
+                        <ul>
+                            <li>প্রতিটি শিশুর খাবার নেওয়ার ইতিহাস</li>
+                            <li>সময় এবং তারিখ সহ রেকর্ড</li>
+                            <li>দৈনিক, সাপ্তাহিক, মাসিক রিপোর্ট</li>
+                            <li>লাইভ আপডেট এবং নোটিফিকেশন</li>
+                        </ul>
+                    </div>
+
+                    <div class="dashboard-item">
+                        <h4>🔍 শিশু শনাক্তকরণ</h4>
+                        <p>কোন শিশু খাবার পায়নি তা দেখুন:</p>
+                        <ul>
+                            <li>যারা আজ খাবার নেয়নি</li>
+                            <li>যারা ২-৩ দিন ধরে আসেনি</li>
+                            <li>সাহায্যের প্রয়োজন এমন শিশুদের তালিকা</li>
+                            <li>অ্যালার্ট এবং রিমাইন্ডার</li>
+                        </ul>
+                    </div>
+
+                    <div class="dashboard-item">
+                        <h4>🍽️ E-Tender সিস্টেম</h4>
+                        <p>রেস্তোরাঁরা খাবার সরবরাহের জন্য টেন্ডার জমা দিতে পারে:</p>
+                        <ul>
+                            <li>অনলাইন টেন্ডার সাবমিশন</li>
+                            <li>সেরা মূল্য এবং গুণমান নির্বাচন</li>
+                            <li>রেস্তোরাঁদের সাথে চুক্তি</li>
+                            <li>পেমেন্ট এবং ডেলিভারি ট্র্যাকিং</li>
+                        </ul>
+                    </div>
+
+                    <div class="dashboard-item">
+                        <h4>💰 ডোনেশন পোর্টাল</h4>
+                        <p>জনগণ সহজেই দান করতে পারে:</p>
+                        <ul>
+                            <li>অনলাইন পেমেন্ট সিস্টেম</li>
+                            <li>স্বচ্ছ তহবিল ব্যবহার রিপোর্ট</li>
+                            <li>দাতাদের জন্য ড্যাশবোর্ড</li>
+                            <li>ট্যাক্স রিসিট এবং সার্টিফিকেট</li>
+                        </ul>
+                    </div>
+
+                    <div class="dashboard-item">
+                        <h4>👮 পুলিশ ইন্টিগ্রেশন</h4>
+                        <p>জরুরী অবস্থার জন্য পুলিশ প্যানেল:</p>
+                        <ul>
+                            <li>লাইভ ভিডিও ফিড অ্যাক্সেস</li>
+                            <li>টু-ওয়ে অডিও কমিউনিকেশন</li>
+                            <li>ঘটনা লগিং এবং রিপোর্টিং</li>
+                            <li>রেসপন্স টাইম মনিটরিং</li>
+                        </ul>
+                    </div>
+
+                    <div class="dashboard-item">
+                        <h4>📊 অ্যানালিটিক্স</h4>
+                        <p>NGO এবং সংস্থাগুলোর জন্য ডেটা:</p>
+                        <ul>
+                            <li>সম্পূর্ণ পরিসংখ্যান এবং চার্ট</li>
+                            <li>প্রভাব পরিমাপ রিপোর্ট</li>
+                            <li>ভবিষ্যৎ পরিকল্পনার জন্য ইনসাইট</li>
+                            <li>এক্সপোর্ট এবং প্রিন্ট অপশন</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="impact-content container">
+            <h2 class="section-title scroll-reveal" style="color: white;">প্রত্যাশিত প্রভাব</h2>
+            <p class="section-subtitle scroll-reveal" style="color: white; opacity: 0.95;">ঝুঁকিপূর্ণ শিশুদের জীবনে পরিমাপযোগ্য পরিবর্তন সৃষ্টি করা</p>
+
+            <div class="impact-grid">
+                <div class="impact-card scroll-reveal">
+                    <span class="impact-icon">🍲</span>
+                    <h3>খাদ্য নিরাপত্তা</h3>
+                    <p>প্রথম বছরে ৫০০+ পথশিশুর জন্য নিয়মিত খাবার নিশ্চিতকরণ এবং পুষ্টি উন্নতি</p>
+                </div>
+
+                <div class="impact-card scroll-reveal">
+                    <span class="impact-icon">🛡️</span>
+                    <h3>নিরাপত্তা বৃদ্ধি</h3>
+                    <p>২৪/৭ জরুরী সহায়তা সিস্টেম যা সরাসরি পুলিশের সাথে সংযুক্ত এবং তাৎক্ষণিক সাড়া দেয়</p>
+                </div>
+
+                <div class="impact-card scroll-reveal">
+                    <span class="impact-icon">📈</span>
+                    <h3>ডেটা-চালিত যত্ন</h3>
+                    <p>NGO গুলো কর্মযোগ্য তথ্য দিয়ে ঝুঁকিপূর্ণ শিশুদের সনাক্ত এবং সাহায্য করতে পারবে</p>
+                </div>
+
+                <div class="impact-card scroll-reveal">
+                    <span class="impact-icon">💰</span>
+                    <h3>খরচ দক্ষতা</h3>
+                    <p>স্বয়ংক্রিয় সিস্টেম খাদ্য বিতরণের খরচ ৪০% কমিয়ে দেয় এবং স্বচ্ছতা বাড়ায়</p>
+                </div>
+
+                <div class="impact-card scroll-reveal">
+                    <span class="impact-icon">🤝</span>
+                    <h3>কমিউনিটি এনগেজমেন্ট</h3>
+                    <p>স্বচ্ছ সিস্টেম জনসাধারণের দান এবং সম্পৃক্ততা উৎসাহিত করে</p>
+                </div>
+
+                <div class="impact-card scroll-reveal">
+                    <span class="impact-icon">🎯</span>
+                    <h3>UN SDG অ্যালাইনমেন্ট</h3>
+                    <p>টেকসই উন্নয়নের জন্য SDG 2, 3, 10, এবং 16 এ অবদান রাখে</p>
+                </div>
+            </div>
+
+            <div class="impact-stats">
+                <div class="impact-stat scroll-reveal">
+                    <div class="impact-stat-number">500+</div>
+                    <div class="impact-stat-label">শিশু সহায়তা পাবে</div>
+                </div>
+                <div class="impact-stat scroll-reveal">
+                    <div class="impact-stat-number">40%</div>
+                    <div class="impact-stat-label">খরচ হ্রাস</div>
+                </div>
+                <div class="impact-stat scroll-reveal">
+                    <div class="impact-stat-number">100%</div>
+                    <div class="impact-stat-label">স্বচ্ছতা</div>
+                </div>
+                <div class="impact-stat scroll-reveal">
+                    <div class="impact-stat-number">24/7</div>
+                    <div class="impact-stat-label">সুরক্ষা</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">আমাদের টিম</h2>
+            <p class="section-subtitle scroll-reveal">সামাজিক পরিবর্তনে প্রতিশ্রুতিবদ্ধ উদ্ভাবকরা</p>
+
+            <div class="team-intro scroll-reveal">
+                <p>আমরা Daffodil International University এর শিক্ষার্থীদের একটি দল যারা প্রযুক্তিকে সামাজিক কল্যাণে ব্যবহার করতে বিশ্বাসী। আমাদের বিভিন্ন দক্ষতা এবং একই লক্ষ্য - পথশিশুদের জীবনমান উন্নত করা।</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card scroll-reveal">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3>Md. Mehedi Hasan</h3>
+                    <div class="team-role">টিম লিডার</div>
+                    <p class="team-description">প্রজেক্ট ম্যানেজমেন্ট এবং হার্ডওয়্যার ডেভেলপমেন্ট</p>
+                    <div class="team-skills">
+                        <h4>দক্ষতা:</h4>
+                        <ul>
+                            <li>✓ IoT প্রজেক্ট এবং এমবেডেড সিস্টেম</li>
+                            <li>✓ মাইক্রোকন্ট্রোলার প্রোগ্রামিং</li>
+                            <li>✓ হার্ডওয়্যার ট্রাবলশুটিং</li>
+                            <li>✓ ফিল্ড রিসার্চ এবং টেস্টিং</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="team-card scroll-reveal">
+                    <div class="team-avatar">💻</div>
+                    <h3>Shuvojit Majumder</h3>
+                    <div class="team-role">সফটওয়্যার ডেভেলপার</div>
+                    <p class="team-description">ফুল-স্ট্যাক ডেভেলপমেন্ট এবং ওয়েব ডিজাইন</p>
+                    <div class="team-skills">
+                        <h4>দক্ষতা:</h4>
+                        <ul>
+                            <li>✓ React.js এবং Node.js</li>
+                            <li>✓ ডাটাবেস ম্যানেজমেন্ট (MongoDB)</li>
+                            <li>✓ API ইন্টিগ্রেশন</li>
+                            <li>✓ UI/UX ডিজাইন</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-institution scroll-reveal">
+                <h3>🎓 Daffodil International University</h3>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">আমরা গর্বিত যে আমরা এই প্রতিষ্ঠানের প্রতিনিধিত্ব করছি</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">যোগাযোগ করুন</h2>
+            <p class="section-subtitle scroll-reveal">আমাদের সাথে পার্থক্য তৈরিতে যোগ দিন</p>
+
+            <div class="contact-intro scroll-reveal">
+                <p>আপনি কি এই প্রজেক্টে অংশীদার হতে চান? দান করতে চান? অথবা আরও জানতে চান? আমাদের সাথে যোগাযোগ করুন। আমরা সবসময় নতুন সহযোগিতা এবং সহায়তার জন্য উন্মুখ।</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-card scroll-reveal">
+                    <div class="contact-icon">📧</div>
+                    <h3>ইমেইল</h3>
+                    <p>আমাদের ইমেইল করুন</p>
+                    <a href="mailto:hasan2305101497@diu.edu.bd">hasan2305101497@diu.edu.bd</a>
+                </div>
+
+                <div class="contact-card scroll-reveal">
+                    <div class="contact-icon">📱</div>
+                    <h3>ফোন</h3>
+                    <p>সরাসরি কথা বলুন</p>
+                    <a href="tel:+8801964301859">+880 1964-301859</a>
+                </div>
+
+                <div class="contact-card scroll-reveal">
+                    <div class="contact-icon">💾</div>
+                    <h3>GitHub</h3>
+                    <p>আমাদের প্রজেক্ট দেখুন</p>
+                    <a href="https://github.com/Mehedi-Hasan-soft-web-support?tab=repositories" target="_blank">GitHub Repository</a>
+                </div>
+            </div>
+
+            <div class="contact-cta scroll-reveal">
+                <h3>একসাথে পরিবর্তন আনি 🤝</h3>
+                <p>আপনার সহায়তা একটি শিশুর জীবন বদলে দিতে পারে</p>
+                <div class="cta-buttons">
+                    <a href="mailto:hasan2305101497@diu.edu.bd" class="btn btn-primary">অংশীদার হোন</a>
+                    <a href="#impact" class="btn btn-secondary">প্রভাব দেখুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <h3>🤝 Onathseba</h3>
+                    <p>পথশিশুদের জন্য স্মার্ট ভেন্ডিং সিস্টেম - খাদ্য নিরাপত্তা এবং জরুরী সুরক্ষা একসাথে।</p>
+                    <p style="margin-top: 1rem; font-style: italic;">"একটি ভবিষ্যৎ যেখানে কোনো পথশিশু ক্ষুধার্ত থাকবে না বা একাকী বিপদের মুখোমুখি হবে না।"</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>লিংক</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#problem">সমস্যা</a></li>
+                        <li><a href="#solution">সমাধান</a></li>
+                        <li><a href="#technology">প্রযুক্তি</a></li>
+                        <li><a href="#impact">প্রভাব</a></li>
+                        <li><a href="#team">টিম</a></li>
+                        <li><a href="#contact">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>প্রজেক্ট তথ্য</h3>
+                    <ul class="footer-links">
+                        <li>📅 SympSIST 2025</li>
+                        <li>🏆 Humanitarian Project Exhibition</li>
+                        <li>🎓 Daffodil International University</li>
+                        <li>📍 Track 1 - Humanitarian</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>যোগাযোগ</h3>
+                    <ul class="footer-links">
+                        <li>📧 hasan2305101497@diu.edu.bd</li>
+                        <li>📱 +880 1964-301859</li>
+                        <li>💻 <a href="https://github.com/Mehedi-Hasan-soft-web-support?tab=repositories" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Onathseba - স্মার্ট ভেন্ডিং সিস্টেম</p>
+                <p>Made with ❤️ for Street Children of Bangladesh</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">UN SDG Aligned: Goal 2 (Zero Hunger) | Goal 3 (Good Health) | Goal 10 (Reduced Inequalities) | Goal 16 (Peace & Justice)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Counter animation for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 20);
+        };
+
+        // Observe stats section
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number, .hero-stat-number, .impact-stat-number');
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.textContent);
+                        if (!isNaN(target)) {
+                            stat.textContent = '0';
+                            setTimeout(() => animateCounter(stat, target), 200);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stats, .hero, .impact-stats').forEach(section => {
+            statsObserver.observe(section);
+        });
+    </script>
+</body>
+</html>
